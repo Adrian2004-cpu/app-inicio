@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Usuarios | E-Libro</title>
+
+    <!-- Flowbite -->
+    <link href="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.css" rel="stylesheet"/>
+    <script src="https://cdn.jsdelivr.net/npm/flowbite@4.0.1/dist/flowbite.min.js"></script>
+</head>
+
+<body class="bg-slate-100 text-gray-800">
+
+<!-- NAVBAR AZUL -->
+<nav class="bg-blue-600 border-b border-blue-700">
+    <div class="max-w-screen-xl mx-auto flex justify-between items-center px-6 py-3">
+        <a th:href="@{https://elibro.net/es/lc/itsqmet/inicio}" class="flex items-center gap-2 text-white">
+            <img th:src="@{/images/libro.png}" class="h-7 bg-white p-1 rounded">
+            <span class="text-lg font-semibold">E-Libro</span>
+        </a>
+
+        <ul class="hidden md:flex gap-6 text-sm text-white">
+            <li><a th:href="@{/inicio}" class="hover:underline">Home</a></li>
+            <li><a href="#" class="hover:underline">Catálogo</a></li>
+            <li><a th:href="@{/libros}" class="hover:underline">Libros</a></li>
+            <li>
+                <a href="#" class="bg-white text-blue-600 px-3 py-1 rounded hover:bg-blue-100">
+                    Login
+                </a>
+            </li>
+        </ul>
+    </div>
+</nav>
+
+<!-- CONTENIDO -->
+<div class="max-w-5xl mx-auto mt-8 bg-white p-6 rounded shadow-sm">
+
+    <!-- TITULO Y BUSCADOR -->
+    <div class="flex flex-col md:flex-row md:justify-between md:items-center mb-4 gap-3">
+        <h2 class="text-xl font-semibold">Lista de Usuarios</h2>
+
+        <form th:action="@{/usuarios}" method="get" class="flex">
+            <input type="text" name="buscarUsuario" th:value="${buscarUsuario}"
+                   class="border border-gray-300 rounded-l px-3 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-400"
+                   placeholder="Buscar...">
+            <button class="bg-blue-600 text-white px-4 py-1 rounded-r text-sm hover:bg-blue-700">
+                Buscar
+            </button>
+        </form>
+    </div>
+
+    <!-- TABLA AZUL -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm border border-gray-300">
+            <thead class="bg-blue-100">
+            <tr>
+                <th class="border px-3 py-2">ID</th>
+                <th class="border px-3 py-2">Nombre</th>
+                <th class="border px-3 py-2">Usuario</th>
+                <th class="border px-3 py-2">Acciones</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="user : ${usuarios}" class="hover:bg-blue-50">
+                <td class="border px-3 py-2" th:text="${user.id}"></td>
+                <td class="border px-3 py-2" th:text="${user.nombre}"></td>
+                <td class="border px-3 py-2" th:text="${user.username}"></td>
+                <td class="border px-3 py-2 text-center space-x-1">
+
+                    <a th:href="@{/usuarios/editarUsuario/} + ${user.id}"
+                       class="bg-yellow-400 text-white px-2 py-1 rounded text-xs hover:bg-yellow-500">
+                        Editar
+                    </a>
+
+                    <form th:action="@{/usuarios/eliminarUsuario/} + ${user.id}"
+                          method="post" class="inline">
+                        <input type="hidden" name="_method" value="delete">
+                        <button class="bg-red-600 text-white px-2 py-1 rounded text-xs hover:bg-red-700">
+                            Eliminar
+                        </button>
+                    </form>
+
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- BOTONES -->
+    <div class="flex justify-between mt-4">
+        <a th:href="@{/usuarios/formUsuario}"
+           class="bg-green-600 text-white px-4 py-2 rounded text-sm hover:bg-green-700">
+            Nuevo Usuario
+        </a>
+
+        <form th:action="@{/logout}" method="post">
+            <button class="bg-gray-600 text-white px-4 py-2 rounded text-sm hover:bg-gray-700">
+                Cerrar sesión
+            </button>
+        </form>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer class="mt-10 text-center text-sm text-gray-600 py-4">
+    © 2025 E-Libro
+</footer>
+
+</body>
+</html>
